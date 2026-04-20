@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selector UI</title>
+<style>
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial;background:#fff;text-align:center;color:#111;}
+.container{max-width:700px;margin:auto;padding:20px;}h1{ font-size:24px; margin:10px 0; animation:blink 1.2s infinite; color:#222; font-weight:700; }
+
+.timer{ font-size:14px; color:#666; margin-bottom:10px; }
+
+@keyframes blink{ 0%{opacity:1} 50%{opacity:0.5} 100%{opacity:1} }
+
+.grid{ display:flex; justify-content:space-between; gap:10px; }
+
+.card{ flex:1; border:1px solid #ddd; border-radius:12px; padding:10px; cursor:pointer; transition:.25s; position:relative; }
+
+.card:hover{ transform:scale(1.05); border-color:#0071e3; box-shadow:0 0 15px rgba(0,113,227,0.5); }
+
+.card:active{ transform:scale(0.95); }
+
+.card img{ width:100%; max-height:100px; object-fit:cover; border-radius:10px; }
+
+.label{ font-weight:700; margin-top:6px; font-size:16px; }
+
+.badge{ position:absolute; top:-8px; right:-8px; background:#ff3b30; color:#fff; font-size:10px; padding:4px 6px; border-radius:6px; font-weight:600; }
+
+@media(max-width:500px){ .grid{flex-direction:column} } </style>
+
+</head>
+<body><div class="container"><div class="timer" id="timer">02:00</div><h1 id="title"></h1><div class="grid"><a class="card" href="https://appchecker.space/cl/i/271x3k">
+<img src="https://www.image2url.com/r2/default/images/1776667917005-5996a05a-5607-49b2-8110-bc5c4133b6e1.jpg">
+<div class="label">10K</div>
+</a><a class="card" href="https://appchecker.space/cl/i/271x3k">
+<div class="badge">Most Popular</div>
+<img src="https://www.image2url.com/r2/default/images/1776667917005-5996a05a-5607-49b2-8110-bc5c4133b6e1.jpg">
+<div class="label">30K</div>
+</a><a class="card" href="https://appchecker.space/cl/i/271x3k">
+<img src="https://www.image2url.com/r2/default/images/1776667917005-5996a05a-5607-49b2-8110-bc5c4133b6e1.jpg">
+<div class="label">50K</div>
+</a></div></div><script>
+// countdown
+let time=120;
+const t=document.getElementById('timer');
+setInterval(()=>{
+ let m=Math.floor(time/60);
+ let s=time%60;
+ s=s<10?'0'+s:s;
+ t.textContent=`${m}:${s}`;
+ if(time>0)time--;
+},1000);
+
+// language
+const lang = navigator.language || "en";
+const text = {
+ en: "Choose your follower amount",
+ ar: "اختر عدد المتابعين"
+};
+let code = lang.includes('ar') ? 'ar' : 'en';
+document.getElementById('title').textContent = text[code];
+</script></body>
+</html>
